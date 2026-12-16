@@ -1,4 +1,6 @@
 import json
+
+
 class Order:
     def __init__(self, customer, item, quantity, price):
         self.customer = customer
@@ -94,3 +96,26 @@ print("\n===== LOADED FROM JSON =====")
 
 for order in loaded_orders:
     print(order)
+
+
+# ===== CHALLENGE TASK: INHERITANCE =====
+class RushOrder(Order):
+    def __init__(self, customer, item, quantity, price, rush_fee=50.00):
+        super().__init__(customer, item, quantity, price)
+        self.rush_fee = rush_fee
+
+    def total(self):
+        return super().total() + self.rush_fee
+
+    def to_dict(self):
+        data = super().to_dict()
+        data["rush_fee"] = self.rush_fee
+        return data
+
+
+print("\n===== RUSH ORDER CHALLENGE =====")
+
+rush_order = RushOrder("Ian", "Binding Set", 2, 120.00, rush_fee=50.00)
+print(rush_order)
+print(f"Rush Fee: PHP {rush_order.rush_fee:.2f}")
+print(f"Dictionary: {rush_order.to_dict()}")
