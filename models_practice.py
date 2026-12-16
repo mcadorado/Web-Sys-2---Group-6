@@ -1,0 +1,68 @@
+
+class Order:
+    def __init__(self, customer, item, quantity, price):
+        self.customer = customer
+        self.item = item
+        self.quantity = quantity
+        self.price = price
+
+    def total(self):
+        if not self.can_order():
+            raise ValueError("Invalid order! Quantity must be between 1 and 10.")
+        return self.quantity * self.price
+
+    def can_order(self):
+        return 1 <= self.quantity <= 10
+
+    def __str__(self):
+        return (
+            f"Customer: {self.customer}, "
+            f"Item: {self.item}, "
+            f"Quantity: {self.quantity}, "
+            f"Price: PHP {self.price:.2f}, "
+            f"Total: PHP {self.total():.2f}"
+        )
+
+    def to_dict(self):
+        return {
+            "customer": self.customer,
+            "item": self.item,
+            "quantity": self.quantity,
+            "price": self.price,
+            "total": self.total()
+        }
+
+
+orders = [
+    Order("Ian", "Notebook", 2, 45.00),
+    Order("Khalid", "Ballpen", 5, 15.00),
+    Order("Kurt", "Folder", 3, 25.00),
+    Order("Carl", "Yellow Pad", 4, 35.00)
+]
+
+
+print("===== ORDER LIST =====")
+
+for order in orders:
+    print(f"\n{order}")
+    print(f"Dictionary: {order.to_dict()}")
+
+
+print("\n===== RULE TESTING =====")
+
+valid_order = Order("Anna", "Pencil", 5, 10.00)
+
+print("\nValid Order:")
+print(f"Can order: {valid_order.can_order()}")
+print(f"Total: PHP {valid_order.total():.2f}")
+
+
+invalid_order = Order("Peter", "Notebook", 15, 45.00)
+
+print("\nInvalid Order:")
+print(f"Can order: {invalid_order.can_order()}")
+
+try:
+    print(f"Total: PHP {invalid_order.total():.2f}")
+except ValueError as error:
+    print(error)
