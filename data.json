@@ -20,4 +20,11 @@
         "price": 25.0,
         "total": 75.0
     }
+    {
+        "customer": "Carl",
+        "item": "Binder",
+        "quantity": 5,
+        "price": 30.0,
+        "total": 150.0
+    }
 ]
