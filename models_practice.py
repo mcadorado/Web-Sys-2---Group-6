@@ -1,4 +1,4 @@
-
+import json
 class Order:
     def __init__(self, customer, item, quantity, price):
         self.customer = customer
@@ -66,3 +66,31 @@ try:
     print(f"Total: PHP {invalid_order.total():.2f}")
 except ValueError as error:
     print(error)
+
+selected_orders = orders[:3]
+
+order_data = [order.to_dict() for order in selected_orders]
+
+with open("data.json", "w") as file:
+    json.dump(order_data, file, indent=4)
+
+print("\n===== SAVED TO JSON =====")
+print("Three orders successfully saved to data.json")
+
+with open("data.json", "r") as file:
+    loaded_data = json.load(file)
+
+loaded_orders = [
+    Order(
+        data["customer"],
+        data["item"],
+        data["quantity"],
+        data["price"]
+    )
+    for data in loaded_data
+]
+
+print("\n===== LOADED FROM JSON =====")
+
+for order in loaded_orders:
+    print(order)
